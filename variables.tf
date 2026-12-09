@@ -6,12 +6,19 @@ Required:
     - vpn_gateway_id
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
     route_table_id = string
     vpn_gateway_id = string
     region         = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
